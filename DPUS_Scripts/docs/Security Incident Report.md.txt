@@ -1,0 +1,68 @@
+# Security Incident Report
+**Organization:** US Dermatology Partners (DPUSdemo.local)  
+**Report Author:** Jacques Ballou, Access Control Analyst  
+**Date:** April 7, 2026  
+**Severity:** Medium  
+
+---
+
+## Incident Summary
+Multiple failed authentication attempts were detected against user account 
+h.song (Hana Song, Front Desk Coordinator) on the DPUSdemo.local domain. 
+The pattern is consistent with a brute force or credential stuffing attempt.
+
+---
+
+## Detection
+- **Method:** Windows Security Event Log monitoring
+- **Event ID:** 4625 (Failed Logon)
+- **Time Detected:** 4/7/2026 10:29:28 PM
+- **Affected Account:** h.song (Hana Song)
+- **Account Domain:** DPUSdemo
+- **Workstation:** WIN-2OGBS83CM0C
+- **Logon Type:** 2 (Interactive)
+- **Failure Reason:** Unknown username or bad password
+
+---
+
+## Timeline
+| Time | Event |
+|---|---|
+| 10:29:28 PM | First failed logon attempt against h.song |
+| 10:29:29 PM | Second failed attempt |
+| 10:29:30 PM | Third failed attempt |
+| 10:29:31 PM | Fourth failed attempt |
+| 10:29:32 PM | Fifth failed attempt — threshold reached |
+
+---
+
+## Analysis
+Five consecutive failed login attempts were recorded against a single 
+account within seconds. This is not consistent with a user forgetting 
+their password. The rapid succession suggests an automated or manual 
+brute force attempt targeting Front Desk credentials.
+
+No successful logon followed the failed attempts, indicating the 
+attacker did not obtain valid credentials.
+
+---
+
+## Response Actions Taken
+1. Identified the targeted account via Event ID 4625 filtering
+2. Confirmed no successful logon followed the failed attempts
+3. Temporarily locked the account pending investigation
+4. Notified the IT security team and documented the incident
+5. Recommended enforcing account lockout policy after 3 failed attempts
+
+---
+
+## Recommendations
+- Enforce account lockout policy: lock after 3 failed attempts
+- Enable MFA for all domain user accounts
+- Set up automated alerts for 3+ consecutive Event ID 4625 from same account
+- Conduct quarterly access reviews to ensure least privilege is maintained
+
+---
+
+## Status
+Resolved — No breach confirmed. Monitoring continues.

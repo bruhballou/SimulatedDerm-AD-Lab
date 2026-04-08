@@ -1,0 +1,2 @@
+04/07/2026 21:57:43 | ONBOARDED | Tony Stark | Security Engineer | IT | Dallas
+04/07/2026 22:17:19 | OFFBOARDED | Walter White | Contractor | Contractors | Reason: Contract ended
